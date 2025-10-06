@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 6.1.1 (Python 3.13.7 on win32)" generated="20251006 17:14:24.743" rpa="false" schemaversion="4">
+<suite id="s1" name="Modbus Automation" source="C:\Users\KIRAN\PycharmProjects\ModbusRobot\tests\modbus_automation.robot">
+<kw name="Start Server And Connect Client" library="ModbusLibrary" type="SETUP">
+<doc>Suite setup: ensure server is running and client connected.</doc>
+<msg timestamp="20251006 17:14:24.825" level="INFO">✅ Slave context initialized for coils, discrete, holding, and input registers.</msg>
+<msg timestamp="20251006 17:14:24.826" level="INFO">✅ Server is reachable at 127.0.0.1:5020</msg>
+<msg timestamp="20251006 17:14:24.826" level="INFO">✅ Modbus server started and global context confirmed ready.</msg>
+<msg timestamp="20251006 17:14:24.827" level="INFO">✅ Server is reachable at 127.0.0.1:5020</msg>
+<msg timestamp="20251006 17:14:24.852" level="INFO">Client connected to 127.0.0.1:5020 → True</msg>
+<msg timestamp="20251006 17:14:24.852" level="INFO">✅ Server and client ready for tests.</msg>
+<status status="PASS" starttime="20251006 17:14:24.822" endtime="20251006 17:14:24.852"/>
+</kw>
+<test id="s1-t1" name="01 Modbus Connection" line="9">
+<kw name="Connect To Modbus" library="ModbusLibrary">
+<var>${ok}</var>
+<msg timestamp="20251006 17:14:24.853" level="INFO">✅ Server is reachable at 127.0.0.1:5020</msg>
+<msg timestamp="20251006 17:14:24.854" level="INFO">Client connected to 127.0.0.1:5020 → True</msg>
+<msg timestamp="20251006 17:14:24.854" level="INFO">${ok} = True</msg>
+<status status="PASS" starttime="20251006 17:14:24.853" endtime="20251006 17:14:24.854"/>
+</kw>
+<kw name="Should Be True" library="BuiltIn">
+<arg>${ok}</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" starttime="20251006 17:14:24.855" endtime="20251006 17:14:24.855"/>
+</kw>
+<status status="PASS" starttime="20251006 17:14:24.852" endtime="20251006 17:14:24.855"/>
+</test>
+<test id="s1-t2" name="02 Read Discrete Inputs" line="13">
+<kw name="Read Discrete Inputs" library="ModbusLibrary">
+<var>${inputs}</var>
+<arg>0</arg>
+<arg>2</arg>
+<msg timestamp="20251006 17:14:24.868" level="INFO">${inputs} = [False, False, False, False, False, False, False, False]</msg>
+<status status="PASS" starttime="20251006 17:14:24.856" endtime="20251006 17:14:24.868"/>
+</kw>
+<kw name="Log To Console" library="BuiltIn">
+<arg>Discrete Inputs: ${inputs}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" starttime="20251006 17:14:24.868" endtime="20251006 17:14:24.869"/>
+</kw>
+<kw name="Get Slice From List" library="Collections">
+<var>${subset}</var>
+<arg>${inputs}</arg>
+<arg>0</arg>
+<arg>2</arg>
+<doc>Returns a slice of the given list between ``start`` and ``end`` indexes.</doc>
+<msg timestamp="20251006 17:14:24.869" level="INFO">${subset} = [False, False]</msg>
+<status status="PASS" starttime="20251006 17:14:24.869" endtime="20251006 17:14:24.869"/>
+</kw>
+<kw name="Should Be Equal As Strings" library="BuiltIn">
+<arg>${subset}</arg>
+<arg>[False, False]</arg>
+<doc>Fails if objects are unequal after converting them to strings.</doc>
+<msg timestamp="20251006 17:14:24.870" level="INFO">Argument types are:
+&lt;class 'list'&gt;
+&lt;class 'str'&gt;</msg>
+<status status="PASS" starttime="20251006 17:14:24.870" endtime="20251006 17:14:24.870"/>
+</kw>
+<status status="PASS" starttime="20251006 17:14:24.856" endtime="20251006 17:14:24.870"/>
+</test>
+<test id="s1-t3" name="03 Write And Read Coils" line="19">
+<kw name="Write Coil" library="ModbusLibrary">
+<var>${ok}</var>
+<arg>0</arg>
+<arg>${True}</arg>
+<msg timestamp="20251006 17:14:24.873" level="INFO">${ok} = True</msg>
+<status status="PASS" starttime="20251006 17:14:24.871" endtime="20251006 17:14:24.873"/>
+</kw>
+<kw name="Should Be True" library="BuiltIn">
+<arg>${ok}</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" starttime="20251006 17:14:24.873" endtime="20251006 17:14:24.873"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>0.5s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20251006 17:14:25.374" level="INFO">Slept 500 milliseconds</msg>
+<status status="PASS" starttime="20251006 17:14:24.873" endtime="20251006 17:14:25.374"/>
+</kw>
+<kw name="Read Coils" library="ModbusLibrary">
+<var>${coils}</var>
+<arg>0</arg>
+<arg>2</arg>
+<msg timestamp="20251006 17:14:25.377" level="INFO">${coils} = [True, False, False, False, False, False, False, False]</msg>
+<status status="PASS" starttime="20251006 17:14:25.376" endtime="20251006 17:14:25.377"/>
+</kw>
+<kw name="Log To Console" library="BuiltIn">
+<arg>Coils: ${coils}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" starttime="20251006 17:14:25.378" endtime="20251006 17:14:25.380"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${first}</var>
+<arg>${coils[0]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20251006 17:14:25.384" level="INFO">${first} = True</msg>
+<status status="PASS" starttime="20251006 17:14:25.381" endtime="20251006 17:14:25.384"/>
+</kw>
+<kw name="Should Be True" library="BuiltIn">
+<arg>${first}</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" starttime="20251006 17:14:25.385" endtime="20251006 17:14:25.386"/>
+</kw>
+<status status="PASS" starttime="20251006 17:14:24.871" endtime="20251006 17:14:25.387"/>
+</test>
+<test id="s1-t4" name="04 Write Holding Registers" line="28">
+<kw name="Write Holding Registers" library="ModbusLibrary">
+<var>${ok}</var>
+<arg>0</arg>
+<arg>[111, 222]</arg>
+<msg timestamp="20251006 17:14:25.394" level="INFO">${ok} = True</msg>
+<status status="PASS" starttime="20251006 17:14:25.391" endtime="20251006 17:14:25.394"/>
+</kw>
+<kw name="Should Be True" library="BuiltIn">
+<arg>${ok}</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" starttime="20251006 17:14:25.395" endtime="20251006 17:14:25.395"/>
+</kw>
+<status status="PASS" starttime="20251006 17:14:25.389" endtime="20251006 17:14:25.396"/>
+</test>
+<test id="s1-t5" name="05 Read Holding Registers" line="32">
+<kw name="Read Holding Registers" library="ModbusLibrary">
+<var>${regs}</var>
+<arg>0</arg>
+<arg>2</arg>
+<msg timestamp="20251006 17:14:25.400" level="INFO">${regs} = [111, 222]</msg>
+<status status="PASS" starttime="20251006 17:14:25.398" endtime="20251006 17:14:25.400"/>
+</kw>
+<kw name="Log To Console" library="BuiltIn">
+<arg>Holding Registers: ${regs}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" starttime="20251006 17:14:25.401" endtime="20251006 17:14:25.402"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${r1}</var>
+<arg>${regs[0]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20251006 17:14:25.404" level="INFO">${r1} = 111</msg>
+<status status="PASS" starttime="20251006 17:14:25.402" endtime="20251006 17:14:25.404"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${r2}</var>
+<arg>${regs[1]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20251006 17:14:25.406" level="INFO">${r2} = 222</msg>
+<status status="PASS" starttime="20251006 17:14:25.404" endtime="20251006 17:14:25.406"/>
+</kw>
+<kw name="Should Be Equal As Integers" library="BuiltIn">
+<arg>${r1}</arg>
+<arg>111</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<msg timestamp="20251006 17:14:25.407" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<status status="PASS" starttime="20251006 17:14:25.407" endtime="20251006 17:14:25.408"/>
+</kw>
+<kw name="Should Be Equal As Integers" library="BuiltIn">
+<arg>${r2}</arg>
+<arg>222</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<msg timestamp="20251006 17:14:25.409" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<status status="PASS" starttime="20251006 17:14:25.408" endtime="20251006 17:14:25.409"/>
+</kw>
+<status status="PASS" starttime="20251006 17:14:25.397" endtime="20251006 17:14:25.410"/>
+</test>
+<test id="s1-t6" name="06 Read Input Registers" line="40">
+<kw name="Sleep" library="BuiltIn">
+<arg>3s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20251006 17:14:28.413" level="INFO">Slept 3 seconds</msg>
+<status status="PASS" starttime="20251006 17:14:25.412" endtime="20251006 17:14:28.414"/>
+</kw>
+<kw name="Log To Console" library="BuiltIn">
+<arg>Setting input register values...</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" starttime="20251006 17:14:28.415" endtime="20251006 17:14:28.416"/>
+</kw>
+<kw name="Set Server Values" library="ModbusLibrary">
+<arg>input_registers</arg>
+<arg>0</arg>
+<arg>[333, 444]</arg>
+<doc>Directly modify server datastore.</doc>
+<msg timestamp="20251006 17:14:28.418" level="INFO">✅ Server input_registers updated at 0 → [333, 444]</msg>
+<status status="PASS" starttime="20251006 17:14:28.417" endtime="20251006 17:14:28.418"/>
+</kw>
+<kw name="Sleep" library="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<msg timestamp="20251006 17:14:29.420" level="INFO">Slept 1 second</msg>
+<status status="PASS" starttime="20251006 17:14:28.419" endtime="20251006 17:14:29.420"/>
+</kw>
+<kw name="Read Input Registers" library="ModbusLibrary">
+<var>${iregs}</var>
+<arg>0</arg>
+<arg>2</arg>
+<msg timestamp="20251006 17:14:29.447" level="INFO">${iregs} = [333, 444]</msg>
+<status status="PASS" starttime="20251006 17:14:29.421" endtime="20251006 17:14:29.447"/>
+</kw>
+<kw name="Log To Console" library="BuiltIn">
+<arg>Input Registers: ${iregs}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" starttime="20251006 17:14:29.448" endtime="20251006 17:14:29.449"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${i1}</var>
+<arg>${iregs[0]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20251006 17:14:29.452" level="INFO">${i1} = 333</msg>
+<status status="PASS" starttime="20251006 17:14:29.450" endtime="20251006 17:14:29.452"/>
+</kw>
+<kw name="Set Variable" library="BuiltIn">
+<var>${i2}</var>
+<arg>${iregs[1]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<msg timestamp="20251006 17:14:29.456" level="INFO">${i2} = 444</msg>
+<status status="PASS" starttime="20251006 17:14:29.453" endtime="20251006 17:14:29.456"/>
+</kw>
+<kw name="Should Be Equal As Integers" library="BuiltIn">
+<arg>${i1}</arg>
+<arg>333</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<msg timestamp="20251006 17:14:29.457" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<status status="PASS" starttime="20251006 17:14:29.457" endtime="20251006 17:14:29.458"/>
+</kw>
+<kw name="Should Be Equal As Integers" library="BuiltIn">
+<arg>${i2}</arg>
+<arg>444</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<msg timestamp="20251006 17:14:29.460" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<status status="PASS" starttime="20251006 17:14:29.459" endtime="20251006 17:14:29.460"/>
+</kw>
+<status status="PASS" starttime="20251006 17:14:25.412" endtime="20251006 17:14:29.461"/>
+</test>
+<kw name="Stop Server" library="ModbusLibrary" type="TEARDOWN">
+<doc>Stop Modbus server gracefully.</doc>
+<msg timestamp="20251006 17:14:29.465" level="INFO">🛑 Stopping Modbus server...</msg>
+<msg timestamp="20251006 17:14:29.938" level="INFO">✅ Server stopped.</msg>
+<status status="PASS" starttime="20251006 17:14:29.464" endtime="20251006 17:14:29.938"/>
+</kw>
+<status status="PASS" starttime="20251006 17:14:24.745" endtime="20251006 17:14:29.939"/>
+</suite>
+<statistics>
+<total>
+<stat pass="6" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="6" fail="0" skip="0" id="s1" name="Modbus Automation">Modbus Automation</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
