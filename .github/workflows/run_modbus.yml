@@ -1,10 +1,12 @@
 name: Run Modbus Automation (Robot Framework)
 
 on:
+  # 👇 Allows manual trigger from the GitHub Actions UI
   workflow_dispatch:
+
+  # 👇 Runs automatically every hour
   schedule:
-    - cron: "0 * * * *"   # every hour
-  workflow_dispatch:
+    - cron: "0 * * * *"
 
 jobs:
   run-modbus-robot:
