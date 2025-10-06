@@ -5,8 +5,8 @@ on:
   workflow_dispatch:
 
   # 👇 Runs automatically every hour
-  schedule:
-    - cron: "0 * * * *"
+  #schedule:
+  #  - cron: "0 * * * *"
 
 jobs:
   run-modbus-robot:
